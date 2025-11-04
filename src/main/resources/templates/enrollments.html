@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Enrollments & Payments</title>
+    <style>
+        table,
+        th,
+        td {
+            border: 1px solid #aaa;
+            border-collapse: collapse;
+            padding: 6px;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Enrollments & Payments</h2>
+        <p><a href="/">Home</a> | <a href="/students">Students</a> | <a href="/courses">Courses</a></p>
+
+        <div class="grid">
+            <div>
+                <h3>Enroll Student to Course</h3>
+                <form th:action="@{/enrollments}" method="post">
+                    <label>Student:
+                        <select name="studentId">
+                            <option th:each="s : ${students}" th:value="${s.id}"
+                                th:text="${s.name} + ' (' + ${s.email} + ')'">S</option>
+                        </select>
+                    </label>
+                    <label>Course:
+                        <select name="courseId">
+                            <option th:each="c : ${courses}" th:value="${c.id}"
+                                th:text="${c.code} + ' - ' + ${c.title} + ' (' + ${c.fee} + ')'">C</option>
+                        </select>
+                    </label>
+                    <button type="submit">Enroll</button>
+                </form>
+            </div>
+            <div>
+                <h3>Make Payment / Refund (by IDs)</h3>
+                <form th:action="@{'/enrollments/' + 0 + '/pay'}" method="post"
+                    onsubmit="this.action=this.action.replace('/0/','/'+document.getElementById('enr').value+'/');">
+                    <input id="enr" placeholder="Enrollment ID" />
+                    <button type="submit">Pay</button>
+                </form>
+                <form th:action="@{'/enrollments/payments/' + 0 + '/refund'}" method="post"
+                    onsubmit="this.action=this.action.replace('/0/','/'+document.getElementById('pid').value+'/');">
+                    <input id="pid" placeholder="Payment ID" />
+                    <button type="submit">Refund</button>
+                </form>
+            </div>
+        </div>
+
+        <p style="margin-top:20px;">Use console or DB to see detailed enrollment/payment records.</p>
+    </div>
+</body>
+
+</html>

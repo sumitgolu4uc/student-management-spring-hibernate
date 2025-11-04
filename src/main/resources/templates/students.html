@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Students</title>
+    <style>
+        table, th, td { border: 1px solid #aaa; border-collapse: collapse; padding: 6px; }
+        form { margin: 0; }
+        .container { max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; }
+    </style>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+    
+</head>
+<body>
+<div class="container">
+    <h2>Students</h2>
+    <p><a href="/" >Home</a> | <a href="/courses">Courses</a> | <a href="/enrollments">Enrollments</a></p>
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.name}"></td>
+            <td th:text="${s.email}"></td>
+            <td>
+                <form th:action="@{'/students/' + ${s.id} + '/delete'}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <h3>Add Student</h3>
+    <form th:action="@{/students}" method="post" th:object="${student}">
+        <input th:field="*{name}" placeholder="Name" required />
+        <input th:field="*{email}" placeholder="Email" required />
+        <button type="submit">Create</button>
+    </form>
+</div>
+</body>
+</html>
+

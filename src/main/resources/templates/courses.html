@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Courses</title>
+    <style>
+        table, th, td { border: 1px solid #aaa; border-collapse: collapse; padding: 6px; }
+        form { margin: 0; }
+        .container { max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Courses</h2>
+    <p><a href="/">Home</a> | <a href="/students">Students</a> | <a href="/enrollments">Enrollments</a></p>
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Code</th><th>Title</th><th>Fee</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${courses}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.code}"></td>
+            <td th:text="${c.title}"></td>
+            <td th:text="${c.fee}"></td>
+            <td>
+                <form th:action="@{'/courses/' + ${c.id} + '/delete'}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <h3>Add Course</h3>
+    <form th:action="@{/courses}" method="post" th:object="${course}">
+        <input th:field="*{code}" placeholder="Code" required />
+        <input th:field="*{title}" placeholder="Title" required />
+        <input th:field="*{fee}" placeholder="Fee" type="number" step="0.01" required />
+        <button type="submit">Create</button>
+    </form>
+</div>
+</body>
+</html>
+
